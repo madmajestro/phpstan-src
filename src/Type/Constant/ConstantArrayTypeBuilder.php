@@ -63,12 +63,9 @@ final class ConstantArrayTypeBuilder
 
 	public static function createEmpty(): self
 	{
-		$unsealed = null;
-		if (BleedingEdgeToggle::isBleedingEdge()) {
-			$never = new NeverType(true);
-			$unsealed = [$never, $never];
-		}
-		return new self([], [], [0], [], TrinaryLogic::createYes(), $unsealed);
+		$never = new NeverType(true);
+
+		return new self([], [], [0], [], TrinaryLogic::createYes(), [$never, $never]);
 	}
 
 	public static function createFromConstantArray(ConstantArrayType $startArrayType): self
