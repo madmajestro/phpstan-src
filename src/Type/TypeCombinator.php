@@ -48,7 +48,7 @@ use const PHP_INT_MIN;
 final class TypeCombinator
 {
 
-	private const KEEP_SEPARATE_ARRAYS_LIMIT = 4;
+	private const KEEP_SEPARATE_ARRAYS_LIMIT = 2;
 
 	public static function addNull(Type $type): Type
 	{
